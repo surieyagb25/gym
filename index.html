@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koru Gym | Periyanaickenpalayam, Coimbatore</title>
+  <meta name="description" content="Koru Gym – Periyanaickenpalayam's premier fitness center. CrossFit, strength training, cardio & nutrition coaching. Join now!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #161616;
+      --border: #222222;
+      --orange: #f55c1b;
+      --orange-dark: #c94610;
+      --orange-glow: rgba(245, 92, 27, 0.18);
+      --white: #ffffff;
+      --grey: #888888;
+      --light: #cccccc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.45rem 1.2rem;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; color: var(--white) !important; }
+
+    /* ─── HAMBURGER ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border: none; }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+    }
+
+    /* dark overlay so text is readable */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.75) 50%, rgba(10,10,10,0.35) 100%),
+        linear-gradient(180deg, rgba(10,10,10,0.5) 0%, transparent 30%, transparent 70%, rgba(10,10,10,0.7) 100%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.6) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--orange-glow);
+      border: 1px solid rgba(245,92,27,0.35);
+      padding: 0.35rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .line2 { color: var(--orange); display: block; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--light);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 0.2rem;
+    }
+
+    .hero-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: var(--orange);
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--orange-dark);
+      border-bottom: 1px solid var(--orange-dark);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 0 2rem;
+      flex-shrink: 0;
+    }
+
+    .ticker-item::after { content: '◆'; margin-left: 2rem; opacity: 0.5; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--grey);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--dark); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+    }
+
+    .service-card {
+      background: var(--card);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 3px;
+      height: 0;
+      background: var(--orange);
+      transition: height 0.4s;
+    }
+
+    .service-card:hover { background: #1a1a1a; }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.4rem;
+      display: block;
+    }
+
+    .service-icon svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--grey);
+      line-height: 1.65;
+    }
+
+    /* ─── WHY US ─── */
+    #why {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5%;
+      align-items: center;
+      padding: 90px 5%;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 20vw, 220px);
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(245,92,27,0.15);
+      letter-spacing: -5px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .why-card-stack {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 85%;
+    }
+
+    .why-fact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--orange);
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .why-fact-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .why-fact-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .why-fact-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--light);
+    }
+
+    .why-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+    .why-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .why-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--orange);
+      line-height: 1;
+      min-width: 42px;
+    }
+
+    .why-item-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .why-item-desc { font-size: 0.9rem; color: var(--grey); line-height: 1.6; }
+
+    /* ─── PRICING ─── */
+    #pricing { background: var(--dark); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    }
+
+    .plan-card:hover { transform: translateY(-6px); border-color: rgba(245,92,27,0.4); }
+
+    .plan-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(160deg, rgba(245,92,27,0.08) 0%, var(--card) 60%);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -1px; right: 24px;
+      background: var(--orange);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.8rem;
+      color: var(--white);
+    }
+
+    .plan-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .plan-price sup {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      vertical-align: top;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .plan-period {
+      font-size: 0.85rem;
+      color: var(--grey);
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--light);
+      align-items: flex-start;
+    }
+
+    .plan-features li::before {
+      content: '→';
+      color: var(--orange);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .plan-features li.off {
+      color: var(--grey);
+      text-decoration: line-through;
+    }
+
+    .plan-features li.off::before { color: var(--grey); }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem;
+      transition: all 0.25s;
+    }
+
+    .btn-plan-primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-plan-primary:hover { background: var(--orange-dark); }
+
+    .btn-plan-outline {
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .btn-plan-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ─── REVIEWS ─── */
+    #reviews { padding: 90px 5%; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .review-card:hover { border-color: rgba(245,92,27,0.3); }
+
+    .review-stars {
+      color: var(--orange);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--light);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .review-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--orange-glow);
+      border: 1px solid rgba(245,92,27,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .review-tag {
+      font-size: 0.78rem;
+      color: var(--grey);
+    }
+
+    /* ─── CONTACT / CTA ─── */
+    #contact {
+      background: var(--dark);
+      padding: 90px 5%;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5%;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--orange-glow);
+      border: 1px solid rgba(245,92,27,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 20px; height: 20px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--light);
+      line-height: 1.5;
+    }
+
+    .contact-value a {
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-value a:hover { color: var(--orange); }
+
+    .timing-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .timing-row:last-child { border: none; }
+    .timing-day { color: var(--grey); }
+    .timing-time { color: var(--light); font-weight: 600; }
+
+    /* ─── CTA FORM ─── */
+    .cta-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    }
+
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.9rem;
+      color: var(--grey);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+
+    .form-field label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .form-field input,
+    .form-field select {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus { border-color: var(--orange); }
+    .form-field select option { background: var(--dark); }
+
+    .form-submit {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5% 1.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+    .footer-brand span { color: var(--orange); }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--grey);
+      margin-top: 0.4rem;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+
+    .footer-links-group { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-links-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-links-group a {
+      font-size: 0.9rem;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links-group a:hover { color: var(--white); }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--grey);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-btn:hover {
+      border-color: var(--orange);
+      color: var(--white);
+      background: var(--orange);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--grey);
+    }
+
+    .footer-copy span { color: var(--orange); }
+
+    /* ─── FLOATING WA BUTTON ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 200;
+      width: 56px; height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.25s, box-shadow 0.25s;
+      animation: waPulse 2.5s infinite;
+    }
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.65); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      #why {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .why-visual { display: none; }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { height: 62px; }
+      .nav-links { display: none; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { top: 62px; }
+      section { padding: 70px 5%; }
+      #why { padding: 70px 5%; }
+      #hero { padding: 90px 5% 50px; }
+      .hero-stats { gap: 1.5rem; }
+      .cta-form { padding: 2rem 1.5rem; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { text-align: center; justify-content: center; }
+      .plan-card { clip-path: none; }
+      .cta-form { clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">KORU<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta nav-cta-desktop">Join Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ MOBILE MENU ═══ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#why" onclick="closeMenu()">Why Us</a>
+    <a href="#pricing" onclick="closeMenu()">Pricing</a>
+    <a href="#reviews" onclick="closeMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMenu()">Contact / Join</a>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div style="width:100%;display:flex;flex-direction:column;">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--orange)" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+          Periyanaickenpalayam · Coimbatore
+        </div>
+        <h1 class="hero-title">
+          FORGE<br>
+          <span class="line2">YOUR</span>
+          STRENGTH
+        </h1>
+        <p class="hero-sub">
+          Koru Gym is Periyanaickenpalayam's elite fitness destination — CrossFit, strength training, cardio, and expert nutrition coaching, all under one roof.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Join Now →</a>
+          <a href="#services" class="btn-outline">Explore Services →</a>
+        </div>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-num">5.0</span>
+          <span class="stat-label">Star Rating</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">87+</span>
+          <span class="stat-label">Happy Members</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Expert Trainers</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">6AM</span>
+          <span class="stat-label">Opens Daily</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TICKER ═══ -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">CrossFit Training</span>
+      <span class="ticker-item">Cardio Zone</span>
+      <span class="ticker-item">Strength & Conditioning</span>
+      <span class="ticker-item">Nutrition Consultation</span>
+      <span class="ticker-item">Personal Training</span>
+      <span class="ticker-item">Unisex Gym</span>
+      <span class="ticker-item">AC Facility</span>
+      <span class="ticker-item">Expert Trainers</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">CrossFit Training</span>
+      <span class="ticker-item">Cardio Zone</span>
+      <span class="ticker-item">Strength & Conditioning</span>
+      <span class="ticker-item">Nutrition Consultation</span>
+      <span class="ticker-item">Personal Training</span>
+      <span class="ticker-item">Unisex Gym</span>
+      <span class="ticker-item">AC Facility</span>
+      <span class="ticker-item">Expert Trainers</span>
+    </div>
+  </div>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section id="services">
+    <div class="section-header reveal">
+      <div class="section-label">// What We Offer</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Everything you need to crush your goals — from first-timers to elite athletes.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="10" width="3" height="4" rx="1"/><rect x="19" y="10" width="3" height="4" rx="1"/><rect x="5" y="8" width="2" height="8" rx="1"/><rect x="17" y="8" width="2" height="8" rx="1"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span>
+        <div class="service-name">CrossFit Training</div>
+        <p class="service-desc">High-intensity functional movements combining cardio, gymnastics, and weightlifting. Coached classes for all levels — scale as you grow.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 4v16M18 4v16M3 8h3M18 8h3M3 16h3M18 16h3M6 12h12"/></svg></span>
+        <div class="service-name">Strength & Conditioning</div>
+        <p class="service-desc">Build raw power and endurance with structured strength programs tailored to your body type, goals, and timeline.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <div class="service-name">Cardio Zone</div>
+        <p class="service-desc">Modern treadmills, bikes, and rowing machines for effective fat burn and cardiovascular improvement at your own pace.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a9 9 0 0 1 9 9c0 5-4 9-9 11C7 20 3 16 3 11a9 9 0 0 1 9-9z"/><path d="M12 2v20M12 8c-3 0-5 2-5 5"/></svg></span>
+        <div class="service-name">Nutrition Consultation</div>
+        <p class="service-desc">Expert diet planning to fuel your training — from muscle gain to fat loss, our coaches align your plate with your goals.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M16 3.5c1.5.5 2.5 2 2.5 3.5S17.5 10 16 10.5"/></svg></span>
+        <div class="service-name">Personal Training</div>
+        <p class="service-desc">One-on-one sessions with a dedicated trainer who tracks your progress, corrects form, and keeps you accountable every step.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="2" x2="12" y2="22"/><path d="M8 6l4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4M8.5 9.5l-3-3M15.5 9.5l3-3M8.5 14.5l-3 3M15.5 14.5l3 3"/></svg></span>
+        <div class="service-name">AC Equipped Facility</div>
+        <p class="service-desc">Train comfortably even in Coimbatore's summer heat inside our fully air-conditioned, clean, and well-maintained gym floor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY US ═══ -->
+  <div id="why">
+    <div class="why-visual">
+      <div class="why-big-num">4.9</div>
+      <div class="why-card-stack">
+        <div class="why-fact">
+          <span class="why-fact-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="why-fact-text">4.9 / 5 on JustDial</span>
+        </div>
+        <div class="why-fact">
+          <span class="why-fact-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M12 14v8M9 22h6"/></svg></span>
+          <span class="why-fact-text">131+ Verified Reviews</span>
+        </div>
+        <div class="why-fact">
+          <span class="why-fact-icon"><svg viewBox="0 0 24 24"><path d="M20 6H4M20 12H4M20 18H4"/></svg></span>
+          <span class="why-fact-text">Clean & Well-Maintained</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal">// Why Koru?</div>
+      <h2 class="section-title reveal">Real Results.<br>Real Community.</h2>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-item-title">Dedicated & Friendly Trainers</div>
+            <p class="why-item-desc">Our trainers are praised for their patience, dedication, and personal attention — your progress is their priority.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-item-title">Clean & Motivating Ambience</div>
+            <p class="why-item-desc">Walk into a hygienic, well-lit space that makes you want to push harder. Good vibes, good gains.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-item-title">Effective Workout Programs</div>
+            <p class="why-item-desc">Structured programs that actually deliver results — members consistently achieve their fitness goals on time.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">04</div>
+          <div>
+            <div class="why-item-title">For Men & Women</div>
+            <p class="why-item-desc">A welcoming unisex environment where everyone trains comfortably, safely, and confidently.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PRICING ═══ -->
+  <section id="pricing">
+    <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+      <div class="section-label">// Membership Plans</div>
+      <h2 class="section-title">Simple Pricing</h2>
+      <p class="section-sub" style="margin:0 auto;">No hidden charges. No lock-in contracts. Just results.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan-card reveal">
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price"><sup>₹</sup>899</div>
+        <div class="plan-period">per month</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Full Gym Access</li>
+          <li>Cardio Zone</li>
+          <li>Group Classes</li>
+          <li>Locker Room</li>
+          <li class="off">Personal Training</li>
+          <li class="off">Nutrition Plan</li>
+        </ul>
+        <a href="#contact" class="btn-plan btn-plan-outline">Get Started</a>
+      </div>
+      <div class="plan-card featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Quarterly</div>
+        <div class="plan-price"><sup>₹</sup>2,399</div>
+        <div class="plan-period">per 3 months · save 11%</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Full Gym Access</li>
+          <li>Cardio Zone</li>
+          <li>Group Classes</li>
+          <li>Locker Room</li>
+          <li>2 Personal Training Sessions</li>
+          <li>Basic Nutrition Plan</li>
+        </ul>
+        <a href="#contact" class="btn-plan btn-plan-primary">Join Now</a>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-name">Annual</div>
+        <div class="plan-price"><sup>₹</sup>7,999</div>
+        <div class="plan-period">per year · best value</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Full Gym Access</li>
+          <li>Cardio Zone</li>
+          <li>Unlimited Group Classes</li>
+          <li>Locker Room</li>
+          <li>Monthly Personal Training</li>
+          <li>Custom Nutrition Plan</li>
+        </ul>
+        <a href="#contact" class="btn-plan btn-plan-outline">Get Started</a>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--grey); font-size:0.85rem; margin-top:2rem;">
+      * Pricing is indicative. Contact us for current offers and student discounts.
+    </p>
+  </section>
+
+  <!-- ═══ REVIEWS ═══ -->
+  <section id="reviews">
+    <div class="section-header reveal">
+      <div class="section-label">// Member Stories</div>
+      <h2 class="section-title">What They Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The trainers at Koru, especially Mano sir, are incredibly dedicated. I've been coming for 6 months and my body transformation is unbelievable. Very friendly atmosphere."</p>
+        <div class="review-author">
+          <div class="review-avatar">AK</div>
+          <div>
+            <div class="review-name">Arun Kumar</div>
+            <div class="review-tag">Strength Member · 6 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Super clean gym with great ambience. The AC makes it very comfortable even in summer. Equipment is well-maintained and the staff are always welcoming."</p>
+        <div class="review-author">
+          <div class="review-avatar">PM</div>
+          <div>
+            <div class="review-name">Priya M</div>
+            <div class="review-tag">Cardio Member · 1 year</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best gym in Periyanaickenpalayam without doubt. The workout programs are structured and effective. Achieved my weight loss goal in just 4 months here."</p>
+        <div class="review-author">
+          <div class="review-avatar">RV</div>
+          <div>
+            <div class="review-name">Ravi V</div>
+            <div class="review-tag">CrossFit Member · 8 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);">4.9</div>
+      <div>
+        <div style="color:#f5c12b;font-size:1.2rem;letter-spacing:3px;">★★★★★</div>
+        <div style="font-size:0.85rem;color:var(--grey);margin-top:0.3rem;">Based on 131+ reviews on JustDial</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div class="section-label">// Get In Touch</div>
+      <h2 class="section-title">Join Koru Gym</h2>
+      <p class="section-sub">Reach out to us or drop your details — we'll get back to you right away.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Periyanaickenpalayam,<br>Coimbatore – 641020, Tamil Nadu</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.3a2 2 0 0 1 1.94-2H6.5a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.06 6.06l1.14-1.14a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:+919999999999">+91 99999 99999</a></div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value"><a href="https://wa.me/919999999999" target="_blank">Chat with us on WhatsApp</a></div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--orange)" stroke="none"/></svg></div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value"><a href="https://instagram.com/" target="_blank">@korugym_cbr</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;" class="reveal">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:0.8rem;">Gym Timings</div>
+          <div class="timing-row">
+            <span class="timing-day">Monday – Friday</span>
+            <span class="timing-time">6:00 AM – 9:30 PM</span>
+          </div>
+          <div class="timing-row">
+            <span class="timing-day">Saturday</span>
+            <span class="timing-time">6:00 AM – 9:00 PM</span>
+          </div>
+          <div class="timing-row">
+            <span class="timing-day">Sunday</span>
+            <span class="timing-time">7:00 AM – 8:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="cta-form reveal">
+        <div class="form-title">Free Trial Session</div>
+        <div class="form-subtitle">Sign up for a free one-day trial. No commitment needed.</div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>First Name</label>
+            <input type="text" placeholder="Arun" />
+          </div>
+          <div class="form-field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kumar" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-field">
+          <label>Interested In</label>
+          <select>
+            <option>Select a program</option>
+            <option>CrossFit Training</option>
+            <option>Strength & Conditioning</option>
+            <option>Cardio / Weight Loss</option>
+            <option>Personal Training</option>
+            <option>Nutrition Consultation</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Book My Free Trial →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">KORU<span>.</span></div>
+        <div class="footer-tagline">Periyanaickenpalayam's premier fitness destination. Forge your best self.</div>
+        <div class="footer-socials" style="margin-top:1rem;">
+          <a href="https://instagram.com/" class="social-btn" target="_blank" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://wa.me/919999999999" class="social-btn" target="_blank" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="https://facebook.com/" class="social-btn" target="_blank" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Quick Links</div>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Services</div>
+        <a href="#services">CrossFit Training</a>
+        <a href="#services">Strength & Conditioning</a>
+        <a href="#services">Cardio Zone</a>
+        <a href="#services">Nutrition Consultation</a>
+        <a href="#services">Personal Training</a>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links-title">Location</div>
+        <a href="https://maps.google.com/?q=Periyanaickenpalayam+Coimbatore" target="_blank">Periyanaickenpalayam, Coimbatore – 641020</a>
+        <a href="tel:+919999999999">+91 99999 99999</a>
+        <a href="https://wa.me/919999999999" target="_blank">WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>Koru Gym</span>, Periyanaickenpalayam, Coimbatore. All rights reserved.</div>
+      <div class="footer-copy">Built with ❤️ in Coimbatore</div>
+    </div>
+  </footer>
+
+  <!-- ═══ FLOATING WA ═══ -->
+  <a href="https://wa.me/919999999999" class="wa-float" target="_blank" title="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 32 32" fill="white">
+      <path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.67 4.88 1.94 7L2 30l7.26-1.91A14 14 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm0 25.4a11.36 11.36 0 0 1-5.8-1.6l-.41-.25-4.3 1.13 1.14-4.18-.27-.44A11.4 11.4 0 1 1 16 27.4zm6.27-8.55c-.34-.17-2.03-1-2.35-1.11-.32-.11-.55-.17-.79.17-.23.34-.9 1.11-1.1 1.34-.2.23-.4.26-.74.09-.34-.17-1.44-.53-2.74-1.69-1.01-.9-1.69-2.01-1.89-2.35-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.59.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.79-1.9-1.08-2.6-.28-.69-.57-.59-.79-.6h-.67c-.23 0-.6.09-.91.43-.32.34-1.21 1.18-1.21 2.87s1.24 3.33 1.41 3.56c.17.23 2.44 3.73 5.92 5.23.83.36 1.47.57 1.97.73.83.26 1.58.22 2.17.13.66-.1 2.03-.83 2.32-1.63.28-.8.28-1.48.2-1.63-.09-.15-.32-.23-.66-.4z"/>
+    </svg>
+  </a>
+
+  <script>
+    // ─── Hamburger menu
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobileMenu');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      mob.classList.toggle('open');
+    });
+    function closeMenu() {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+    }
+
+    // ─── Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => io.observe(r));
+
+    // ─── Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(10,10,10,0.97)';
+      } else {
+        nav.style.background = 'rgba(10,10,10,0.85)';
+      }
+    });
+
+    // ─── Form submit
+    function handleSubmit() {
+      const inputs = document.querySelectorAll('.cta-form input, .cta-form select');
+      let ok = true;
+      inputs.forEach(i => {
+        if (!i.value || i.value === 'Select a program') ok = false;
+      });
+      if (!ok) {
+        alert('Please fill in all fields before submitting.');
+        return;
+      }
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = '✅ Request Sent! We\'ll call you soon.';
+      btn.style.background = '#1a7a3c';
+      btn.disabled = true;
+      inputs.forEach(i => i.value = '');
+    }
+  </script>
+</body>
+</html>
